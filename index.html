@@ -1,16 +1,87 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Team Venus 2</title>
-  <link rel="stylesheet" href="style.css">
+  <title>Publish or Perish</title>
+  <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
-  <canvas id="game" width="800" height="600"></canvas>
-  <p class="hint">Arrow keys to move. <a href="https://mariofuest.github.io/krea-vibe/">All games</a></p>
+  <header id="topbar">
+    <div class="arxiv">arXiv:2611.<span id="arxiv-id">00001</span>v1 [cs.ACAD] &nbsp;·&nbsp; <b>Publish or Perish</b></div>
+    <div id="ticker"><span id="ticker-text"></span></div>
+  </header>
 
-  <!-- Open with Live Server. Load order matters: libraries and helpers first, main.js last. -->
-  <script src="js/main.js"></script>
+  <!-- Faculty ID: who you are right now (js/professor.js) -->
+  <div id="profbar">
+    <div id="prof-portrait"></div>
+    <div id="prof-info">
+      <div class="prof-label">FACULTY ID · CURRENT RANK</div>
+      <div id="prof-title"></div>
+      <div id="prof-caption"></div>
+      <div id="prof-next"><div class="bar"><div id="prof-fill"></div></div><span id="prof-next-label"></span><button id="prof-sellout" class="hidden">💼 Move to Industry ➜</button></div>
+    </div>
+    <div id="prof-ladder"></div>
+  </div>
+
+  <main id="cols">
+    <!-- Left: resources and the manuscript you click -->
+    <section id="left">
+      <div id="resources">
+        <div id="citations" class="big">0 citations</div>
+        <div id="cps">0 per second</div>
+        <div id="minor"></div>
+      </div>
+      <div id="status"></div>
+
+      <div id="paper" title="Click to write!">
+        <div class="paper-venue" id="paper-venue">Draft — not yet submitted</div>
+        <h1 id="paper-title">Towards a Novel Paper</h1>
+        <div class="paper-authors">You<sup>1</sup> &nbsp; <span id="paper-coauthors"></span><br><small><sup>1</sup>Department of Overworked Studies</small></div>
+        <div class="paper-abstract"><b>Abstract.</b> <span id="paper-body"></span><span class="caret">|</span></div>
+        <div id="paper-progress"><div id="paper-progress-fill"></div></div>
+        <div id="paper-progress-label">0 / 250 words</div>
+        <div id="stamp-layer"></div>
+      </div>
+      <p class="hint">Click the manuscript to write. Every 250 words become a paper. Papers earn citations.</p>
+    </section>
+
+    <!-- Middle: upgrades, achievements, inbox, career -->
+    <section id="middle">
+      <nav id="tabs">
+        <button data-tab="upgrades" class="active">Upgrades</button>
+        <button data-tab="inbox">Inbox <span id="inbox-count"></span></button>
+        <button data-tab="achievements">Achievements</button>
+        <button data-tab="career">Career</button>
+        <button data-tab="perks">Perks</button>
+      </nav>
+      <div id="tab-upgrades" class="tab"><div id="upgrades"></div></div>
+      <div id="tab-inbox" class="tab hidden"><ol id="log"></ol></div>
+      <div id="tab-achievements" class="tab hidden"><div id="achievements"></div></div>
+      <div id="tab-career" class="tab hidden"><div id="career"></div></div>
+      <div id="tab-perks" class="tab hidden"><div id="perks"></div></div>
+    </section>
+
+    <!-- Right: staff to hire -->
+    <section id="right">
+      <h2>Your Research Group</h2>
+      <div id="buy-amount">Hire: <button data-n="1" class="active">1</button><button data-n="10">10</button><button data-n="100">100</button></div>
+      <div id="staff"></div>
+    </section>
+  </main>
+
+  <div id="float-layer"></div>
+  <div id="modal-back" class="hidden"><div id="modal"></div></div>
+  <div id="toasts"></div>
+
+  <!-- Load order matters: helpers and data first, main.js last. -->
+  <script src="js/format.js?v=8"></script>
+  <script src="js/data.js?v=8"></script>
+  <script src="js/text.js?v=8"></script>
+  <script src="js/state.js?v=8"></script>
+  <script src="js/ui.js?v=8"></script>
+  <script src="js/professor.js?v=8"></script>
+  <script src="js/events.js?v=8"></script>
+  <script src="js/main.js?v=8"></script>
 </body>
 </html>
